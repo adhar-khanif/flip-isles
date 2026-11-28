@@ -1,0 +1,6 @@
+[
+  { "name": "1-title.jpg", "query": "?shot=start&seed=7" },
+  { "name": "2-meadow-island.jpg", "query": "?shot=play&seed=7" },
+  { "name": "3-sky-island-flipped.jpg", "query": "?shot=play&seed=7&flip=1" },
+  { "name": "4-all-shards-win.jpg", "query": "?shot=end&seed=7" }
+]

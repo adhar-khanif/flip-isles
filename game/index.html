@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flip Isles — a voxel sandbox with two ceilings</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230a1424'/%3E%3Cpath d='M8 2l4 5H4z' fill='%235ff2d6'/%3E%3Cpath d='M8 14l-4-5h8z' fill='%23a46cff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+  <canvas id="view"></canvas>
+
+  <div id="hud" class="hidden">
+    <div class="hud-corner top-left">
+      <div class="stat">
+        <span class="shard-glyph" aria-hidden="true"></span>
+        <span id="shard-count">0 / 6</span>
+        <span class="stat-label">shards</span>
+      </div>
+      <div class="hearts" id="hearts" aria-label="hearts remaining"></div>
+    </div>
+
+    <div class="hud-corner top-right">
+      <div class="stat gravity-stat">
+        <span class="stat-label">gravity</span>
+        <span id="gravity-value" class="gravity-down">DOWN</span>
+      </div>
+      <div class="stat timer" id="timer">0:00</div>
+    </div>
+
+    <div id="crosshair" aria-hidden="true"></div>
+
+    <div id="compass" class="hidden" aria-label="direction to nearest shard">
+      <div class="compass-ring">
+        <span id="compass-arrow">▲</span>
+      </div>
+      <span id="compass-distance">--</span>
+    </div>
+
+    <div class="hotbar-wrap">
+      <div id="block-label">Meadow</div>
+      <div id="hotbar" class="hotbar"></div>
+      <div class="hotbar-hint">1–9 pick · left click mine · right click build</div>
+    </div>
+
+    <div id="damage-flash" aria-hidden="true"></div>
+  </div>
+
+  <div id="pause-hint" class="hidden">
+    <div class="pause-card">Click the world to keep exploring</div>
+  </div>
+
+  <div id="title-screen" class="screen">
+    <div class="panel title-panel">
+      <p class="eyebrow">a voxel sandbox with two ceilings</p>
+      <h1>FLIP<span>ISLES</span></h1>
+      <p class="lede">
+        One grassy island below. Its mirror-image twin hangs overhead, growing
+        downward. Flip gravity, walk the sky island's underside and mine both
+        worlds for six shards.
+      </p>
+      <button id="start-button" class="action" type="button">Start exploring</button>
+      <div class="controls">
+        <div><kbd>W A S D</kbd><span>walk</span></div>
+        <div><kbd>Mouse</kbd><span>look</span></div>
+        <div><kbd>Space</kbd><span>jump</span></div>
+        <div><kbd>Left click</kbd><span>mine</span></div>
+        <div><kbd>Right click</kbd><span>build</span></div>
+        <div><kbd>1–9</kbd><span>pick block</span></div>
+        <div><kbd>F</kbd><span>flip gravity</span></div>
+        <div><kbd>R</kbd><span>restart run</span></div>
+      </div>
+      <p class="fineprint">Step on a glowing flip pad to turn gravity around. Six shards win; the void costs a heart.</p>
+    </div>
+  </div>
+
+  <div id="win-screen" class="screen hidden">
+    <div class="panel end-panel win-panel">
+      <p class="eyebrow">both islands scoured</p>
+      <h2>ALL SIX SHARDS</h2>
+      <p class="end-copy" id="win-copy">The isles hum and hold still.</p>
+      <button id="win-restart" class="action" type="button">Play again</button>
+    </div>
+  </div>
+
+  <div id="gameover-screen" class="screen hidden">
+    <div class="panel end-panel lose-panel">
+      <p class="eyebrow">the void kept you</p>
+      <h2>NO HEARTS LEFT</h2>
+      <p class="end-copy" id="gameover-copy">Flip back sooner next time.</p>
+      <button id="lose-restart" class="action" type="button">Try again</button>
+    </div>
+  </div>
+
+  <div id="loading" class="screen">
+    <div class="loading-card">
+      <span class="loading-dot"></span>
+      <span>Raising the isles…</span>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
